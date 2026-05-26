@@ -26,7 +26,7 @@ def ecouter_annonces_multicast():
         groupe = socket.inet_aton(ADRESSE_MULTICAST) + socket.inet_aton("0.0.0.0")
         socket_ecoute.setsockopt(socket.IPPROTO_IP, socket.IP_ADD_MEMBERSHIP, groupe)
     except Exception as e:
-        print(f"⚠️ Erreur lors de l'abonnement au groupe Multicast : {e}")
+        print(f"Erreur lors de l'abonnement au groupe Multicast : {e}")
         return
     
     print(f" Écoute active sur le groupe Multicast {ADRESSE_MULTICAST} (Port {PORT_MULTICAST})...")

@@ -31,8 +31,8 @@ class ServeurDeChatComplet:
         print(f"==========================================================")
         print(f" SERVEUR CENTRAL - TCP CHAT & UDP MULTICAST ANNOUNCES")
         print(f"==========================================================")
-        print(f"🔒 Serveur TCP de Chat actif sur {self.hote}:{self.port}")
-        print(f"⏳ En attente de connexions clients...")
+        print(f" Serveur TCP de Chat actif sur {self.hote}:{self.port}")
+        print(f" En attente de connexions clients...")
 
         #  Lancement du thread d'annonces de présence en Multicast
         thread_multicast = threading.Thread(target=self.diffuser_presence_multicast, daemon=True)
@@ -90,7 +90,7 @@ class ServeurDeChatComplet:
                 self.diffuser_message(message, socket_client)
 
         except (ConnectionResetError, BrokenPipeError):
-            print(f"⚠️ Connexion perdue avec {adresse_client}")
+            print(f" Connexion perdue avec {adresse_client}")
         finally:
             socket_client.close()
             with self.verrou_clients:

@@ -6,6 +6,7 @@ import sys
 import os
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 from commun.constantes import ENCODAGE, TAILLE_MAX_MESSAGE
 
 ADRESSE_MULTICAST = "224.0.0.1"

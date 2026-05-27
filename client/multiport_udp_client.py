@@ -7,6 +7,7 @@ PORT_BASE_UDP = 8001
 PREFIXE_NOTIF = "NOTIF"
 ENCODAGE = "utf-8"
 
+
 def envoyer_notification_udp():
     print("==========================================================")
     print("   CLIENT DE NOTIFICATION UDP (TEST MULTIPLEXAGE 3.4)   ")
@@ -40,6 +41,7 @@ def envoyer_notification_udp():
         print(f"Erreur lors de l'envoi : {e}")
     finally:
         sock_udp.close()
+
 
 if __name__ == "__main__":
     envoyer_notification_udp()

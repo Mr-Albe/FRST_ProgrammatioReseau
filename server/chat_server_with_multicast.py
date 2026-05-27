@@ -7,11 +7,11 @@ import sys
 import os
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from commun.constantes import HOTE_SERVEUR, PORT_CHAT_TCP, TAILLE_MAX_MESSAGE, ENCODAGE
+from commun.constantes import (
+    HOTE_SERVEUR, PORT_CHAT_TCP,
+    TAILLE_MAX_MESSAGE, ENCODAGE,
+    ADRESSE_MULTICAST, PORT_MULTICAST)
 
-# Configuration réseau pour le Multicast (Spécifications 3.3)
-ADRESSE_MULTICAST = "224.0.0.1"
-PORT_MULTICAST = 6005             
 
 class ServeurDeChatComplet:
 
@@ -75,7 +75,7 @@ class ServeurDeChatComplet:
             time.sleep(5)
             
         socket_mcast.close()
-        print("📴 Fin de l'émission des annonces Multicast.")
+        print(" Fin de l'émission des annonces Multicast.")
 
     def gerer_client(self, socket_client, adresse_client):
         try:
@@ -117,6 +117,7 @@ class ServeurDeChatComplet:
             self.clients.clear()
         self.socket_serveur_tcp.close()
         print(" Serveur correctement éteint.")
+
 
 if __name__ == "__main__":
     serveur = ServeurDeChatComplet(HOTE_SERVEUR, PORT_CHAT_TCP)

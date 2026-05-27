@@ -38,7 +38,6 @@ class ServeurDeChat:
         # Pour le serveur UDP
         self.serveur_udp = None
 
-
         # Une liste qui contiendra tous les clients connectés.
         # Chaque client est représenté par un objet "socket" (le canal de communication).
         self.clients = []
@@ -109,7 +108,7 @@ class ServeurDeChat:
 
         except KeyboardInterrupt:
             # Si l'utilisateur fait Ctrl+C, on ferme proprement
-            print("\nArrêt du serveur demandé...")
+            print("\n Arrêt du serveur demandé...")
             self.fermer()
 
     def gerer_client(self, socket_client, adresse_client):

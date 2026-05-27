@@ -1,14 +1,16 @@
 # server/multiport_udp_server_select.py
-
+import os
 import socket
+import sys
+
 import select
 
-# Configuration reseau modifiee pour contourner les restrictions Windows
-PORT_UDP_1 = 8001  # Canal Notifications Standard 
-PORT_UDP_2 = 8002  # Canal Notifications Urgentes 
-HOTE = "127.0.0.1"
-TAILLE_MAX_MESSAGE = 4096
-ENCODAGE = "utf-8"
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from commun.constantes import (
+    TAILLE_MAX_MESSAGE, ENCODAGE,
+    HOTE, PORT_UDP_1, PORT_UDP_2
+)
+
 
 def demarrer_serveur_udp_select():
     # 1. Configuration du Premier Socket UDP (Port 8001)
@@ -51,6 +53,7 @@ def demarrer_serveur_udp_select():
         sock_udp_1.close()
         sock_udp_2.close()
         print("Sockets fermes. Serveur eteint.")
+
 
 if __name__ == "__main__":
     demarrer_serveur_udp_select()

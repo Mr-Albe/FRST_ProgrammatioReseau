@@ -12,6 +12,7 @@ from commun.constantes import ENCODAGE, TAILLE_MAX_MESSAGE
 ADRESSE_MULTICAST = "224.0.0.1"
 PORT_MULTICAST = 6005
 
+
 def ecouter_annonces_multicast():
     # Création du socket UDP
     socket_ecoute = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
@@ -40,12 +41,13 @@ def ecouter_annonces_multicast():
             message = donnees.decode(ENCODAGE)
             
             if message == "SERVEUR_DISPONIBLE":
-                print(f"✨ [Détection] Serveur actif localisé à l'adresse IP : {adresse_source[0]}")
+                print(f" [Détection] Serveur actif localisé à l'adresse IP : {adresse_source[0]}")
                 
     except KeyboardInterrupt:
         print("\nArrêt du module de détection.")
     finally:
         socket_ecoute.close()
+
 
 if __name__ == "__main__":
     ecouter_annonces_multicast()

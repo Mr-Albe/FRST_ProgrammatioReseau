@@ -15,3 +15,12 @@ ENCODAGE = "utf-8"
 
 # Préfixe pour les notifications UDP
 PREFIXE_NOTIF = "NOTIF"
+
+# Configuration reseau modifiee pour contourner les restrictions Windows
+PORT_UDP_1 = 8001
+PORT_UDP_2 = 8002
+HOTE = "127.0.0.1"
+
+# Configuration réseau pour le Multicast (Spécifications 3.3)
+ADRESSE_MULTICAST = "224.0.0.1"
+PORT_MULTICAST = 6005
